@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> </title>
+    </head>
+    <body>
+         <div class="js-container"></div>
+            <script src="https://unpkg.com/supersimpledev/react.js"></script>
+            <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+            <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+            <script type="text/babel">
+                function InputMessage(){
+                    const [text,setText] = React.useState('')
+                function savemessage(event){
+                    setText(event.target.value); 
+                    }
+                function Reset(){
+                    setText('');
+                }
+                function Example(){
+                    setText('Ashrith')
+                }
+                    return(
+                        <>
+                        <input type='text' 
+                        placeholder='search'
+                        size='30'
+                        value ={text}
+                        onChange={savemessage}
+                        />
+                        <button onClick={Reset}>reset</button>
+                        <button onClick={Example}>Example</button>
+                        <p>Hello {text}</p>
+                        </>
+                    )
+                }
+
+                function App(){
+                    return(
+                      <InputMessage />
+                    )
+                  
+                }
+
+                const container = document.querySelector('.js-container');
+                ReactDOM.createRoot(container).render(<App/>)
+            </script>
+    </body>
+</html>

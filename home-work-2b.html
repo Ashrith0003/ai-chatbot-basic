@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <title>
+
+    </title>
+    <head>
+
+    </head>
+    <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function App(){
+            return(
+            <>
+            <ProductDetails price = "price:$10.90" name = "cotton socks" discountprice="$5.45" />
+            <button> Add to Cart</button>
+        
+            <ProductDetails  price = "price :$6.00"name = "Tennis balls"/>
+            <button> Add to Cart</button>
+
+            <ProductDetails price = "price :$7.99" name = "plain T-Shirt " />
+            <button> Add to Cart</button>
+            </>
+            )
+      
+        }
+
+        function ProductDetails({price,name,discountprice}){
+            return(
+                <div>
+                   <p> {name}</p>
+                    <p>{price}&&{discountprice}</p>
+                    <del>{price}</del>
+                </div>
+            )
+        }
+    
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App/>);
+    </script>
+
+    </body>
+</html>

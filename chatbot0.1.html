@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <title> chatbot </title>
+    <head>
+    </head>
+    <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function ChatIput(){
+            return(
+                <>
+                    <input type="text" placeholder="send a message to chatbot" size="30"/>
+                    <button>send</button>
+                </>
+            );
+        };
+
+        function ChatMessage(props){
+            const message = props.message;
+            const sender = props.sender;
+            if(sender == "robot"){
+                return(
+                <div>
+                    <img src="robot.png" width="50px"></img>
+                    {message}
+                </div>
+                )
+            }else{
+                return(
+                <div>
+                    {message}
+                    <img src="user.png" width ="50px"></img>
+                </div>
+            )
+
+            }
+           
+        }
+
+    const app = ( 
+        <> 
+        <ChatIput/>
+        <ChatMessage message ="hello chatbot" sender="user"/>
+        <ChatMessage message ="Hello! How can i help you?" sender="robot" />
+        <ChatMessage message ="can you get me todays date?" sender="user" />
+        <ChatMessage message ="Today is september 27" sender="robot" />
+        </>
+    );
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(app);
+    </script>
+
+    </body>
+</html>

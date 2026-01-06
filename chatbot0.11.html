@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <title>
+
+    </title>
+    <head>
+
+    </head>
+    <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+    function ChatIput(){
+        return(
+            <>                                                   
+                <input type="text" placeholder="send a message to chatbot" size ="30"/> 
+                <button>
+                    Send
+                </button>     
+            </>
+        )
+    }
+
+
+
+    function ChatMessage(props){ // ChatMessage({message,sender}) do the same thing create the variable and stores the props //
+        //const sender = props.sender;
+        //const message = props.sender;
+        const {message,sender} = props;
+
+       /*if(sender === "robot"){
+            return(
+            <div> 
+                {message};
+                <img scr="robot.png" width="50px"></img>
+            </div>
+            )
+        }*/
+
+        return(
+            <div>
+            {
+            (sender === "robot") && 
+            (<img src="robot.png" width="50px"></img>)
+            }
+            {message}
+            {
+            (sender === "user" )&& 
+            (<img src="user.png" width="50px"></img>)
+        }
+            </div>
+        )
+    }
+
+    function App(){
+        return(
+                    <>
+            <ChatIput />
+            <ChatMessage 
+            message="hello chatbot" 
+            sender="user"
+            />
+            <ChatMessage 
+            message="Hello! How can i help you?" 
+            sender="robot"
+            />
+            <ChatMessage 
+            message="can you get me todays date?" 
+            sender="user"
+            />
+            <ChatMessage 
+                message="Today is december 29" 
+                sender="robot"
+                />
+            <ChatMessage 
+                message="how about flip coin" 
+                sender="user"
+            />
+            <ChatMessage 
+                message="Sure! You got tails" 
+                sender="robot"
+            />
+            
+        </>
+
+        )
+    }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App></App>,container);
+    </script>
+
+    </body>
+</html>

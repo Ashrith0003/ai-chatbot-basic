@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat App</title>
+</head>
+<body>
+
+<div class="js-container"></div>
+
+<script src="https://unpkg.com/supersimpledev/react.js"></script>
+<script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+<script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+<script type="text/babel">
+
+function ChatIput() {
+  return (
+    <>
+      <input type="text" placeholder="send a message to chatbot" size="30" />
+      <button>Send</button>
+    </>
+  );
+}
+
+function MessageItem({ message, sender }) {
+  return (
+    <div>
+      {sender === "robot" && <img src="robot.png" width="40" />}
+      {message}
+      {sender === "user" && <img src="user.png" width="40" />}
+    </div>
+  );
+}
+
+function ChatMessage() {
+  const [messages, setMessages] = React.useState([
+            {message:"hello chatbot",
+            sender:"user",id:"id1"},
+            {message:"Hello! How can i help you?", 
+            sender:"robot",id:"id2"},{
+            message:"can you get me todays date?",
+            sender:"user",id:"id3"
+            },{
+            message:"Today is december 29",
+            sender:"robot",id:"id4"
+            },
+            {
+            message:"how about flip coin" ,
+            sender:"user",id:"id5"
+            },
+            {
+            message:"Sure! You got tails",
+            sender:"robot",id:"id6"
+            }]
+  );
+
+  function sendMessage() {
+    setMessages([
+      ...messages,
+      {
+        message: "hi buddy what's up",
+        sender: "user",
+        id: crypto.randomUUID()
+      }
+    ]);
+  }
+
+  return (
+    <>
+      <button onClick={sendMessage}>send message</button>
+
+      {messages.map(msg => (
+        <MessageItem
+          key={msg.id}
+          message={msg.message}
+          sender={msg.sender}
+        />
+      ))}
+    </>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <ChatIput />
+      <ChatMessage />
+    </>
+  );
+}
+
+const container = document.querySelector('.js-container');
+ReactDOM.createRoot(container).render(<App />);
+
+</script>
+
+</body>
+</html>

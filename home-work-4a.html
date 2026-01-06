@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                background-color: bisque;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .search-box-App{
+                padding:12px 20px;
+                border-radius:10px;
+                margin-bottom: 10px;
+                font-size: 15px;
+            }
+            .font-App{
+                font-size:30px;
+            }
+            .button-App{
+                padding:12px 20px  ;
+            }
+        </style>
+
+    </head>
+    <body>
+    <div class="js-container"></div>
+   
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function App(){
+            const [Input,setInput] = React.useState('');
+            function getInput(event){
+                setInput(event.target.value)
+            }
+            return(
+                <>
+                <p className='font-App'>Hello,Welcome to my Website</p>
+               <div> <input type='text' size='30' placeholder='Email'className='search-box-App' ></input>
+                </div>
+                <div>
+                <input type='text' size='30' placeholder='Password' className='search-box-App'></input>
+                </div>
+                <button className='button-App'>Login</button>
+                <button className='button-App'>Sign up</button>
+                </>
+
+            )
+        }
+
+
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App/>)
+    </script>
+
+    </body>
+</html>
